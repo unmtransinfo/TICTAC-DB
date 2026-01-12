@@ -9,7 +9,7 @@ pg_restore \
   --no-privileges \
   -U postgres \
   -d "$DB_NAME" \
-  /docker-entrypoint-initdb.d/disease_target_db.dump
+  /docker-entrypoint-initdb.d/tictac_db.dump
 
 echo "Restore complete."
 

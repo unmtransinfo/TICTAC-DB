@@ -1,6 +1,7 @@
 # TICTAC Disease Target Database (PostgreSQL)
 
 Repo for building the docker image of the TICTAC PostgreSQL database.
+https://hub.docker.com/repository/docker/unmtransinfo/tictac_db/general
 
 Relevant publication:
 
@@ -13,17 +14,24 @@ https://www.frontiersin.org/journals/bioinformatics/articles/10.3389/fbinf.2025.
 
 Modify and run the [pull_db.sh](pull_db.sh) script to load the DB into docker container `tictac-db`.
 
+You can monitor progress like so:
+
+```
+docker logs tictac-db
+# wait until message: "Restore complete."
+```
+
 It will take a few minutes to build the database (should be <5 minutes). After this is done you can access the DB like so (modify according to what you used for your env vars used in [pull_db.sh](pull_db.sh)):
 
 `psql -d tictac_db -h localhost -U tictac_user -p 5532`
 
 ## How the Docker Hub image was built
 
-1. Download the DB dump file from dropbox: [link](https://www.dropbox.com/scl/fi/pieadsb7rodp1cm7g2ydz/disease_target_db.dump?rlkey=bink0j4bca3yk6wxe9z3kydne&st=f9ojb9d9&dl=0)
+1. Download the DB dump file from GDrive: [link](https://drive.google.com/file/d/1bL34qSLGc1-XYAPioKlfDbd8zkIsxPf5/view?usp=drive_link)
 2. Move the dump file to this directory:
 
    ```
-   mv ~/Downloads/disease_target_db.dump .
+   mv ~/Downloads/tictac_db.dump .
    ```
 
 3. Build image:
@@ -35,7 +43,7 @@ It will take a few minutes to build the database (should be <5 minutes). After t
 4. Add tags to image:
 
    ```
-   docker tag unmtransinfo/tictac_db:pg18 unmtransinfo/tictac_db:v1
+   docker tag unmtransinfo/tictac_db:pg18 unmtransinfo/tictac_db:v2 # v1 used for disease_target_db.dump
    docker tag unmtransinfo/tictac_db:pg18 unmtransinfo/tictac_db:latest
    ```
 
