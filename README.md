@@ -27,11 +27,11 @@ It will take a few minutes to build the database (should be <5 minutes). After t
 
 ## How the Docker Hub image was built
 
-1. Download the DB dump file from GDrive: [link](https://drive.google.com/file/d/1bL34qSLGc1-XYAPioKlfDbd8zkIsxPf5/view?usp=drive_link)
+1. Download the DB dump file from GDrive: [link](https://drive.google.com/file/d/1TRSJDJrIcq6wSYBxszSmrK2wirBxslXz/view?usp=drive_link)
 2. Move the dump file to this directory:
 
    ```
-   mv ~/Downloads/tictac_db.dump .
+   mv ~/Downloads/tictac_db_release_20260112_1441.dump tictac_db.dump
    ```
 
 3. Build image:
