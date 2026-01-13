@@ -41,5 +41,5 @@ EOSQL
 fi
 
 # Create completion marker
-echo "Database initialization complete at $(date)" > /var/lib/postgresql/data/restore_complete
+echo "Database initialization complete at $(date)" > /tmp/restore_complete
 echo "Database restore and setup complete."
