@@ -27,11 +27,13 @@ It will take a few minutes to build the database (should be <5 minutes). After t
 
 ## How the Docker Hub image was built
 
-1. Download the DB dump file from GDrive: [link](https://drive.google.com/file/d/1TRSJDJrIcq6wSYBxszSmrK2wirBxslXz/view?usp=drive_link)
+### Manual steps
+
+1. Download the DB dump file: [link](https://unmtid-dbs.net/download/TICTAC/tictac_db.dump)
 2. Move the dump file to this directory:
 
    ```
-   mv ~/Downloads/tictac_db_release_20260112_1441.dump tictac_db.dump
+   mv ~/Downloads/tictac_db.dump tictac_db.dump
    ```
 
 3. Build image:
@@ -43,10 +45,14 @@ It will take a few minutes to build the database (should be <5 minutes). After t
 4. Add tags to image:
 
    ```
-   docker tag unmtransinfo/tictac_db:pg18 unmtransinfo/tictac_db:v2 # v1 used for disease_target_db.dump
+   docker tag unmtransinfo/tictac_db:pg18 unmtransinfo/tictac_db:v2.1
    docker tag unmtransinfo/tictac_db:pg18 unmtransinfo/tictac_db:latest
    ```
 
 5. Login: `docker login`
 
 6. Push: `docker push unmtransinfo/tictac_db --all-tags`
+
+### Github actions
+
+See [.github/workflows/docker-publish.yml](.github/workflows/docker-publish.yml) for the github actions workflow used to update the DB image.
