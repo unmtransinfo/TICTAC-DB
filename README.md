@@ -30,6 +30,12 @@ It will take a few minutes to build the database (should be <5 minutes). After t
 ### Manual steps
 
 1. Download the DB dump file: [link](https://unmtid-dbs.net/download/TICTAC/tictac_db.dump)
+   - The dump file was created from:
+
+     ```
+     pg_dump -h localhost -d tictac_db   --format=custom   --no-owner   --file=tictac_db.dump
+     ```
+
 2. Move the dump file to this directory:
 
    ```
