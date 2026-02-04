@@ -16,4 +16,4 @@ docker run -d \
      -e DB_NAME=${DB_NAME} \
      -e POSTGRES_PASSWORD=${POSTGRES_PASSWORD} \
      -p ${DB_PORT}:5432 \
-     unmtransinfo/tictac_db:pg18
+     unmtransinfo/tictac_db:latest
